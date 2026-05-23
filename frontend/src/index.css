@@ -1,0 +1,121 @@
+/* Загальні налаштування для всієї сторінки */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  
+  /* Глибокий, контрастний темно-вугільний колір */
+  background: radial-gradient(circle, #2c1b18 0%, #110907 100%) !important;
+  
+  color: #ffffff !important; 
+  min-height: 100vh;
+}
+
+/* Контейнер всього додатка */
+.App {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Красивий заголовок сайту */
+h1 {
+  text-align: center;
+  color: #d9534f; 
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Контейнер для списку інгредієнтів (ліва колонка) */
+.ingredients-sidebar {
+  background: rgba(34, 21, 19, 0.6) !important; /* Робимо напівпрозорим темним під новий фон */
+  backdrop-filter: blur(5px); 
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 1px solid #3d2723;
+}
+
+/* Кнопки-інгредієнти */
+.ingredient-btn {
+  background-color: #3d2723;
+  color: #eedcd0;
+  border: 1px solid #5d4037;
+  border-radius: 20px;
+  padding: 8px 16px;
+  margin: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+/* Стан, коли інгредієнт вибрано */
+.ingredient-btn.active {
+  background-color: #22c55e; /* Твій оригінальний зелений */
+  color: white;
+  border-color: #22c55e;
+  box-shadow: 0 3px 8px rgba(34, 197, 94, 0.3);
+}
+
+.ingredient-btn:hover:not(.active) {
+  border-color: #d9534f;
+  color: #d9534f;
+  transform: translateY(-1px);
+}
+
+/* Сітка для карток рецептів (робимо в одну колонку, як на скриншотах) */
+.recipes-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* Картка самого рецепту (ФОН ЗМІНЕНО НА ТЕМНИЙ В КОДІ, ЯК ТИ Й ПРОСИВ) */
+.recipe-card {
+  background: #1c100e !important; 
+  border: 1px solid #3d2723 !important;
+  border-radius: 16px;
+  overflow: hidden; 
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  /* Структура для картинки зліва */
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+
+/* Якщо картинки в базі поки немає, щоб сітка не ламалася */
+.recipe-card:not(:has(img)) {
+  grid-template-columns: 1fr;
+}
+
+/* Ефект наведення на картку страви */
+.recipe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  border-color: #ffb74d !important;
+}
+
+/* Оформлення фотографії всередині картки */
+.recipe-card img {
+  width: 180px;
+  height: 100%;
+  min-height: 150px;
+  object-fit: cover; 
+  border-right: 1px solid #3d2723;
+}
+
+/* Текст всередині картки рецепту */
+.recipe-card-content {
+  padding: 20px;
+  flex: 1;
+}
+
+/* Заголовок страви */
+.recipe-card h3 {
+  margin: 0;
+  color: #ffb74d !important; /* Красивий золотистий колір для назви */
+  font-size: 1.4rem;
+  font-weight: 600;
+}
